@@ -108,8 +108,9 @@ export function getStaticRoutePaths(root: string): string[] {
     paths.push(`/posts/${p.slug}`)
     for (const t of p.tags ?? []) tags.add(String(t))
   }
-  for (const t of tags)
-    paths.push(`/tags/${encodeURIComponent(t)}`)
+  // Use raw tag names so static output is tags/前端/ not tags/%E5%89%8D%E7%AB%AF/
+  // (GitHub Pages resolves URLs as decoded paths; encoded folder names 404.)
+  for (const t of tags) paths.push(`/tags/${t}`)
   return paths
 }
 
