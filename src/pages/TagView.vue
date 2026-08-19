@@ -7,7 +7,7 @@ import { posts } from 'virtual:posts-data'
 
 const route = useRoute()
 
-const tag = computed(() => decodeURIComponent(route.params.tag as string))
+const tag = computed(() => route.params.tag as string)
 
 const filtered = computed(() =>
   posts.filter((p) => p.tags?.includes(tag.value)),

@@ -32,7 +32,7 @@ useHead(() => ({
         <RouterLink
           v-for="tag in post.tags"
           :key="tag"
-          :to="`/tags/${encodeURIComponent(tag)}`"
+          :to="`/tags/${tag}`"
           class="tag"
         >
           {{ tag }}

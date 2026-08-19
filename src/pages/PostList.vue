@@ -71,7 +71,7 @@ function formatDate(d: string) {
           <RouterLink
             v-for="tag in item.tags"
             :key="tag"
-            :to="`/tags/${encodeURIComponent(tag)}`"
+            :to="`/tags/${tag}`"
             class="tag"
           >
             {{ tag }}
